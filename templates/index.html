@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Prediction App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="card">
+        <h2>🖼 Image Prediction</h2>
+        <p class="subtitle">Upload an image to identify what it is</p>
+
+        <form method="POST" enctype="multipart/form-data">
+            <label for="image" class="upload-label">Choose Image</label>
+            <input type="file" id="image" name="image" required>
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if image_name %}
+        <div class="result">
+            <div class="badge">📄 {{ image_name }}</div>
+            <div class="prediction">🔍 {{ prediction }}</div>
+            <div class="confidence">Confidence: {{ confidence }}%</div>
+            <img src="{{ url_for('static', filename='uploads/' + image_name) }}">
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
